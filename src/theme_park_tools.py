@@ -10,40 +10,16 @@ def calculate_utilization(riders, capacity):
 
 utilization = calculate_utilization(current_riders, max_capacity)
 
-# Step 3: display a readable status message.
-# :.2% multiplies the fraction by 100, rounds to 2 decimals, and adds %.
+
 print(f"Ride: {ride_name}")
 print(f"Open: {is_open}")
 print(f"Capacity used: {current_riders}/{max_capacity}")
 print(f"Utilization: {utilization:.2%}")
 
-# Step 4: style review (PEP 8).
-# snake_case names, spaces around operators, one statement per line,
-# no semicolons or braces.
-
-
-# ===================================================
-# PARKPULSE — WEEK 2: FUNCTIONS, SCOPE & DECISIONS
-# ===================================================
-#
-# Keep all completed Week 1 code above.
-#
-# Week 2 objectives:
-# - Refactor repeated logic into functions
-# - Practice parameters, arguments, and returns
-# - Use conditional statements and guard clauses
-# - Preserve working Week 1 functionality
-#
-# The rule values below match the Business Rules
-# table in the Week 2 README.
-
 sky_loop_min_height = 48
 adult_base_price = 60.00
 
 
-# ---------------------------------------------------
-# FEATURE 1: RIDE ELIGIBILITY
-# ---------------------------------------------------
 
 def check_ride_eligibility(visitor_height, minimum_height):
     """
@@ -73,9 +49,6 @@ def check_ride_eligibility(visitor_height, minimum_height):
     return False
 
 
-# ---------------------------------------------------
-# FEATURE 2: TICKET PRICING
-# ---------------------------------------------------
 
 def calculate_ticket_price(ticket_type, base_price):
     """
@@ -111,33 +84,9 @@ def calculate_ticket_price(ticket_type, base_price):
         return None
 
 
-# ---------------------------------------------------
-# FEATURE 3: CAPACITY RULES
-# ---------------------------------------------------
 
 def check_capacity(current_riders, max_capacity):
-    """
-    Evaluate capacity conditions for an attraction.
 
-    Parameters:
-        current_riders: Current rider count.
-        max_capacity: Maximum allowed riders
-            (Sky Loop: 24 riders).
-
-    Returns:
-        "full", "near capacity", or "available",
-        or None if an input is missing or invalid.
-
-    Capacity rules (utilization = current_riders / max_capacity):
-        - max_capacity is None, 0, or negative -> None
-          (check this first: dividing by 0 crashes)
-        - current_riders is None, negative, or more
-          than max_capacity -> None
-        - current_riders == max_capacity -> "full"
-        - utilization of 80% or more -> "near capacity"
-          (Sky Loop at 20 of 24 riders = 83%)
-        - otherwise -> "available"
-    """
     if max_capacity is None or max_capacity <= 0:
         return None
     if current_riders is None or current_riders < 0:
@@ -152,12 +101,9 @@ def check_capacity(current_riders, max_capacity):
     return "available"
 
 
-# ---------------------------------------------------
-# FEATURE 4: FUNCTION INTEGRATION
-# ---------------------------------------------------
 
-# Done: call each Week 2 function once for Sky Loop and
-# show the results under the Week 1 message.
+
+
 capacity_status = check_capacity(current_riders, max_capacity)
 adult_price = calculate_ticket_price("adult", adult_base_price)
 eligible_at_min = check_ride_eligibility(48, sky_loop_min_height)
@@ -167,48 +113,6 @@ print(f"Adult ticket: ${adult_price:.2f}")
 print(f"Eligible at 48 inches: {eligible_at_min}")
 
 
-# ---------------------------------------------------
-# WEEK 2: EDGE-CASE NOTES
-# ---------------------------------------------------
-
-# Done: predictions checked against the actual behavior.
-#
-# 1. A required input is None -> every rule function returns None.
-# 2. A numeric input is negative -> None
-#    (check_ride_eligibility(-3, 48), check_capacity(-1, 24)).
-# 3. A capacity value is zero -> check_capacity(5, 0) returns None
-#    with no ZeroDivisionError, because the guard runs before dividing.
-# 4. A visitor exactly at the boundary -> check_ride_eligibility(48, 48)
-#    returns True (>= includes 48).
-# 5. An unrecognized ticket category -> calculate_ticket_price("vip", 60.00)
-#    returns None.
-
-
-# ===================================================
-# PARKPULSE — WEEK 3: LOOPS, STRINGS & INPUT
-# ===================================================
-#
-# Weeks 1 and 2 are filled in above, so this week
-# you only write Week 3 code. Reuse these names:
-#   ride_name, max_capacity, current_riders, is_open,
-#   sky_loop_min_height, adult_base_price
-#   calculate_utilization(), check_ride_eligibility(),
-#   calculate_ticket_price(), check_capacity()
-#
-# This week:
-# - Clean and validate user input
-# - Build a repeating menu
-# - Simulate the Sky Loop queue
-# - Display a readable attraction summary
-#
-# Reuse your Week 1 variables and Week 2 functions.
-# The values below match the Business Rules table
-# in the Week 3 README.
-
-
-# ---------------------------------------------------
-# FEATURE 5: INPUT VALIDATION
-# ---------------------------------------------------
 
 def get_menu_choice():
     """
@@ -245,81 +149,23 @@ def get_menu_choice():
     else:
         return choice
 
-print(get_menu_choice())
+
+
 
 def get_yes_no(prompt):
-    """
-    Ask a yes/no question and return the answer.
-
-    Parameters:
-        prompt: The question to show,
-            for example "Exit ParkPulse? [Y/N]: "
-
-    Returns:
-        True for yes, False for no,
-        None if the answer is not recognized.
-
-    Rules (after .strip().lower()):
-        - "y" or "yes" -> True
-          (" Y ", "YES", and "yes" all count)
-        - "n" or "no" -> False
-        - anything else ("", "maybe", "yep"):
-          print "Please answer Y or N."
-          and return None
-
-    TODO:
-        1. Read input using the prompt parameter.
-        2. Normalize it with .strip() and .lower().
-        3. Return True, False, or None using the
-           rules above.
-    """
     choice = input(prompt).strip().lower()
-    
+
     if choice == 'yes' or choice == 'y':
         return True
     elif choice == 'no' or choice == 'n':
 	    return False
     else:
-        print('Please answer Y or N.')
-	    return None
+        print('Choose an option (1-5): ')
+        return 
 
-print(get_yes_no('Exit ParkPulse? [Y/N]: '))
+
 
 def get_numeric_input(prompt):
-    """
-    Ask for a whole number (0 or more), with up to 3 tries.
-
-    Parameters:
-        prompt: The question to show,
-            for example "Visitor height in inches: "
-
-    Returns:
-        The number as an int, or None after
-        3 invalid entries.
-
-    Rules:
-        - Remove surrounding spaces with .strip().
-        - Valid: the cleaned text passes .isdigit()
-          ("12", " 7 ", "0"). Convert with int()
-          only after it passes.
-        - Invalid ("", "-3", "3.5", "twelve"):
-          print "Please enter a whole number (0 or more)."
-          and ask again.
-        - After 3 invalid entries in a row:
-          print "Too many invalid entries."
-          and return None.
-
-    TODO:
-        1. Use a loop that runs at most 3 times.
-        2. Read and clean the input each time.
-        3. Validate BEFORE converting.
-        4. Return the int as soon as one entry is valid.
-        5. After the loop, print the message and
-           return None.
-
-    Think:
-        How do you know this loop always ends?
-    """
     for i in range(3):
         num = input(prompt).strip()
 
@@ -331,12 +177,8 @@ def get_numeric_input(prompt):
     print('Too many invalid entries.')
     return None
 
-print(get_numeric_input('Visitor height in inches: '))
-        
 
-# ---------------------------------------------------
-# FEATURE 6: INTERACTIVE MENU
-# ---------------------------------------------------
+        
 
 def run_menu():
     """
@@ -383,8 +225,13 @@ def run_menu():
         4. Handle each choice with if/elif.
         5. Use break when the user confirms Exit.
     """
-    pass
+    loop = True
+    
+    while loop:
+        choice = get_menu_choice()
 
+	
+run_menu()
 
 # ---------------------------------------------------
 # FEATURE 7: QUEUE SIMULATION
@@ -489,7 +336,14 @@ def display_attraction_summary():
         3. Format the numbers with f-strings.
         4. Print the lines above.
     """
-    pass
+    print('Sky Loop Summary')
+    print(f'  Open: {is_open}')
+    print(f'  Riders: {current_riders} of {max_capacity}')
+    print(f'  Utilization: {utilization:.2%}')
+    print(f'  Capacity: {check_capacity(current_riders, max_capacity)}')
+    print(  'Tickets: adult $60.00, child $30.00, senior $45.00')
+    
+
 
 
 # ---------------------------------------------------
@@ -505,20 +359,3 @@ def display_attraction_summary():
 # Choosing 5 and answering Y ends the program.
 
 
-# ---------------------------------------------------
-# WEEK 3: TESTING AND DEBUGGING
-# ---------------------------------------------------
-
-# TODO:
-# Run python3 src/parkpulse.py and test each case.
-# Predict first, then compare with the README
-# "Done when" sessions.
-#
-# 1. A valid menu choice: 1
-# 2. An invalid menu choice: 9
-# 3. An empty menu choice (just press Enter)
-# 4. Exit with " y " (spaces and lowercase)
-# 5. A negative height: -3
-# 6. A decimal height: 47.5
-# 7. A queue of 50 guests (3 cycles) and of 0 guests
-# 8. Exit with N, then exit with Y
